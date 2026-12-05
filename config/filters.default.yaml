@@ -1,0 +1,85 @@
+# Scoring and filtering config. Defaults are neutral placeholders.
+# Onboarding copies this file to user/filters.yaml and fills in keywords.
+# Scoring: start at base (60), add weights for signals found in the job
+# description, subtract weights for soft risks, clamp to 0-100.
+
+scoring:
+  base: 60
+  threshold: 75            # generate a resume at or above this score
+  threshold_inclusive: 65  # used when the posting has inclusive-language wording
+
+# Hard excludes reject a job with no scoring, but only when the item is
+# REQUIRED or is the core of the role. Keep this list narrow.
+hard_excludes:
+  - id: offensive_core
+    description: Offensive security is the core duty (e.g. pentesting, red team)
+    keywords: []           # user fills in
+  - id: people_management_core
+    description: Managing a team is a core duty
+    keywords: []
+  - id: clearance_required
+    description: Security clearance or citizenship required
+    keywords: []
+  - id: years_above_user
+    description: Required experience above the user's level
+    min_years_required: null   # user sets, e.g. 8
+  - id: unsupported_language_spine
+    description: A programming language the user does not know is the core stack
+    languages: []          # user fills in
+  - id: required_certification_missing
+    description: A required certification the user does not hold
+    certifications: []
+
+# Signals. Each signal adds or subtracts its weight when any keyword matches
+# the job description. A keyword list left empty never matches.
+signals:
+  add:
+    - id: core_skills
+      weight: 8
+      keywords: []         # e.g. "vulnerability management", "secure SDLC"
+    - id: specialty_match
+      weight: 8
+      keywords: []         # the user's strongest specialty
+    - id: automation_tooling
+      weight: 8
+      keywords: []
+    - id: enablement
+      weight: 5
+      keywords: []
+    - id: ic_senior_level
+      weight: 5
+      keywords: []         # individual contributor at the user's level
+    - id: preferred_domain
+      weight: 6
+      keywords: []         # industries the user prefers
+    - id: preferred_stack
+      weight: 4
+      keywords: []
+    - id: emerging_area
+      weight: 4
+      keywords: []         # a growth area the user wants
+    - id: target_location
+      weight: 4
+      keywords: []
+    - id: inclusive_language
+      weight: 3
+      keywords: []         # e.g. "apply even if you don't meet all requirements"
+  subtract:
+    - id: secondary_requirement_primary
+      weight: -5
+      keywords: []         # a skill the user has but does not want as the focus
+    - id: borderline_years
+      weight: -5
+      keywords: []
+    - id: unsupported_platform
+      weight: -4
+      keywords: []
+    - id: side_duty
+      weight: -3
+      keywords: []
+    - id: cloud_gap
+      weight: -3
+      keywords: []
+
+# Target titles used to pre-filter job boards and build saved searches.
+target_titles: []        # user fills in, e.g. ["Security Engineer", "DevSecOps Engineer"]

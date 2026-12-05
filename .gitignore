@@ -1,0 +1,18 @@
+# Personal data: never commit. Created locally by onboarding.
+user/
+resumes/
+job_tracker/
+responses/
+*.pdf
+*.docx
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Python and tooling
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
