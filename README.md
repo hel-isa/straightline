@@ -45,3 +45,13 @@ provided as-is under the MIT License.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Security checks (CI)
+
+The `SSDLC - Software Composition Analysis` workflow runs on pull requests,
+pushes to `main`, and weekly:
+
+- **Dependency review** on pull requests fails on high-severity or copyleft-license changes.
+- **Trivy SCA** reports vulnerabilities to code scanning and fails the build on fixable HIGH or CRITICAL findings.
+- **SBOM** (CycloneDX) is generated on every run and kept as a 90-day artifact.
+- **Dependabot** opens weekly updates for GitHub Actions and Python dependencies.
