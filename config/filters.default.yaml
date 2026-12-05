@@ -22,7 +22,7 @@ hard_excludes:
     keywords: []
   - id: years_above_user
     description: Required experience above the user's level
-    min_years_required: null   # user sets, e.g. 8
+    years_threshold: null      # reject when a required experience of this many years or more appears
   - id: unsupported_language_spine
     description: A programming language the user does not know is the core stack
     languages: []          # user fills in
