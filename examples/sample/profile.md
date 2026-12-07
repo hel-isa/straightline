@@ -1,4 +1,4 @@
-# Profile (fictional, for tests)
+# Sample profile (fictional, for tests and examples)
 
 ## Identity
 - name: Jordan Example

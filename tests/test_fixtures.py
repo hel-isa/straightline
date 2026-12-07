@@ -1,6 +1,6 @@
-"""Run the scorer on fictional job descriptions and compare with hand-written expectations.
+"""Run the scorer on sample job descriptions and compare with hand-written expectations.
 
-The expectations in examples/fixtures/expected.json were written by hand before running
+The expectations in examples/sample/expected.json were written by hand before running
 the scorer. A failing case means the scorer or the fixture is wrong, and needs a look.
 """
 import json
@@ -9,8 +9,8 @@ from pathlib import Path
 
 from straightline.score import load_filters, score_job
 
-FIXTURES = Path(__file__).resolve().parent.parent / "examples" / "fixtures"
-CFG = load_filters(FIXTURES / "filters.fake.yaml")
+FIXTURES = Path(__file__).resolve().parent.parent / "examples" / "sample"
+CFG = load_filters(FIXTURES / "filters.yaml")
 EXPECTED = json.loads((FIXTURES / "expected.json").read_text(encoding="utf-8"))
 
 

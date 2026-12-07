@@ -1,4 +1,4 @@
-# Fixture config for a fictional user. Used only by tests. No real data.
+# Sample config for a fictional user. Used by tests and as an example. No real data.
 scoring:
   base: 60
   threshold: 75
