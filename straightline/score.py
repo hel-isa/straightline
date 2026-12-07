@@ -74,6 +74,25 @@ def find_hard_excludes(text: str, cfg: dict) -> list[str]:
     return hits
 
 
+def posting_body(text: str) -> str:
+    """Return the posting without its two header lines (role and company).
+
+    Signals are matched on the body only. A company name such as "Example Fintech"
+    must not trigger a domain signal. Hard excludes still scan the full text.
+    """
+    lines = text.splitlines()
+    kept_header = 0
+    body_start = 0
+    for index, line in enumerate(lines):
+        if not line.strip():
+            continue
+        kept_header += 1
+        if kept_header == 2:
+            body_start = index + 1
+            break
+    return "\n".join(lines[body_start:])
+
+
 def match_signals(text: str, signals: list[dict]) -> list[tuple[str, int]]:
     """Each signal counts once, no matter how many of its keywords appear."""
     matched = []
@@ -129,8 +148,9 @@ def score_job(text: str, cfg: dict, company: str = "Unknown", role: str = "Unkno
         return Verdict(company, role, 0, 0, "SKIP", True, hard_excludes=hard,
                        traps=traps, token_estimate=tokens)
 
-    adds = match_signals(text, cfg["signals"]["add"])
-    subs = match_signals(text, cfg["signals"]["subtract"])
+    body = posting_body(text)
+    adds = match_signals(body, cfg["signals"]["add"])
+    subs = match_signals(body, cfg["signals"]["subtract"])
     inclusive = any(signal_id == "inclusive_language" for signal_id, _ in adds)
 
     scoring = cfg["scoring"]
