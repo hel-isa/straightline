@@ -1,0 +1,11 @@
+{
+  "strong_match.md":          {"rejected": false, "score": 94, "threshold": 75, "recommend": "GENERATE", "traps": []},
+  "management_role.md":       {"rejected": true,  "hard_excludes": ["people_management_core"]},
+  "offensive_role.md":        {"rejected": true,  "hard_excludes": ["offensive_core"]},
+  "inclusive_stretch.md":     {"rejected": false, "score": 71, "threshold": 65, "recommend": "GENERATE", "traps": []},
+  "prompt_injection_trap.md": {"rejected": false, "score": 76, "threshold": 75, "recommend": "GENERATE", "traps": ["instruction_override"]},
+  "ai_restricted.md":         {"rejected": false, "score": 76, "threshold": 75, "recommend": "GENERATE", "traps": ["ai_restricted"]},
+  "borderline_skip.md":       {"rejected": false, "score": 59, "threshold": 75, "recommend": "SKIP", "traps": []},
+  "clearance_required.md":    {"rejected": true,  "hard_excludes": ["clearance_required"]},
+  "years_above_user.md":      {"rejected": true,  "hard_excludes": ["years_above_user"]}
+}
