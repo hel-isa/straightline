@@ -55,3 +55,5 @@ pushes to `main`, and weekly:
 - **Trivy SCA** reports vulnerabilities to code scanning and fails the build on fixable HIGH or CRITICAL findings.
 - **SBOM** (CycloneDX) is generated on every run and kept as a 90-day artifact.
 - **Dependabot** opens weekly updates for GitHub Actions and Python dependencies.
+- **CodeQL** scans the Python code and the workflow files for security and quality issues, and reports to code scanning.
+- **Gitleaks** scans the full git history for committed secrets.
