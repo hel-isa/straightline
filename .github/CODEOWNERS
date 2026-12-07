@@ -1,0 +1,7 @@
+# Code owners review changes to the paths below.
+# Enforced only if the ruleset requires code owner review.
+
+*                    @hel-isa
+/.github/            @hel-isa
+/config/             @hel-isa
+/straightline/       @hel-isa
