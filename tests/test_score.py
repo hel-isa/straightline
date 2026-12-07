@@ -93,3 +93,19 @@ class TrapTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class HeaderTests(unittest.TestCase):
+    def test_company_name_does_not_trigger_domain_signal(self):
+        from straightline.score import posting_body
+        cfg = cfg_with(preferred_domain=["fintech"])
+        verdict = score_job("Security Engineer\nExample Fintech\nRequired: SAST experience.", cfg)
+        self.assertNotIn("preferred_domain", verdict.strengths)
+
+    def test_domain_word_in_body_still_counts(self):
+        cfg = cfg_with(preferred_domain=["fintech"])
+        verdict = score_job("Security Engineer\nExample Co\nWe build fintech products.", cfg)
+        self.assertIn("preferred_domain", verdict.strengths)
+
+    def test_body_excludes_exactly_two_header_lines(self):
+        from straightline.score import posting_body
+        self.assertEqual(posting_body("Role\n\nCompany\nline one\nline two"), "line one\nline two")
