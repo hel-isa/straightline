@@ -19,7 +19,8 @@ USER_FILTERS = ROOT / "user" / "filters.yaml"
 
 # Lines with these words mark a requirement, not a nice-to-have mention.
 REQUIRED_MARKERS = re.compile(
-    r"\b(required|requirements?|must|minimum|mandatory|you have|you bring|need to have)\b",
+    r"\b(required|requirements?|requires?|must|minimum|mandatory|you have|you bring|"
+    r"need to have|you will|you'll|responsib\w*)\b",
     re.IGNORECASE,
 )
 YEARS = re.compile(r"(\d{1,2})\s*\+?\s*(?:years|yrs)", re.IGNORECASE)

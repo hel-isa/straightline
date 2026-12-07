@@ -1,0 +1,76 @@
+# Sample config for a fictional user. Used by tests and as an example. No real data.
+scoring:
+  base: 60
+  threshold: 75
+  threshold_inclusive: 65
+
+hard_excludes:
+  - id: offensive_core
+    description: Offensive security is the core duty
+    keywords: ["penetration testing", "red team"]
+  - id: people_management_core
+    description: Managing a team is a core duty
+    keywords: ["manage a team", "direct reports"]
+  - id: clearance_required
+    description: Clearance or citizenship required
+    keywords: ["security clearance", "US citizen"]
+  - id: years_above_user
+    description: Required experience at or above the threshold
+    years_threshold: 8
+  - id: unsupported_language_spine
+    description: A language the user does not know is the core stack
+    languages: ["Rust", "Ruby on Rails"]
+  - id: required_certification_missing
+    description: A required certification the user does not hold
+    certifications: ["CISSP"]
+
+signals:
+  add:
+    - id: core_skills
+      weight: 8
+      keywords: ["SAST", "DAST", "SCA", "vulnerability management", "secure SDLC"]
+    - id: specialty_match
+      weight: 8
+      keywords: ["supply chain security", "SBOM"]
+    - id: automation_tooling
+      weight: 8
+      keywords: ["CI/CD", "pipeline", "automation"]
+    - id: enablement
+      weight: 5
+      keywords: ["developer enablement", "security champions"]
+    - id: ic_senior_level
+      weight: 5
+      keywords: ["individual contributor"]
+    - id: preferred_domain
+      weight: 6
+      keywords: ["fintech", "insurance", "banking"]
+    - id: preferred_stack
+      weight: 4
+      keywords: ["Python", "Azure"]
+    - id: emerging_area
+      weight: 4
+      keywords: ["AI security", "LLM"]
+    - id: target_location
+      weight: 4
+      keywords: ["remote"]
+    - id: inclusive_language
+      weight: 3
+      keywords: ["apply even if"]
+  subtract:
+    - id: secondary_requirement_primary
+      weight: -5
+      keywords: ["threat modeling"]
+    - id: borderline_years
+      weight: -5
+      keywords: ["6 years", "7 years"]
+    - id: unsupported_platform
+      weight: -4
+      keywords: ["iOS", "Android"]
+    - id: side_duty
+      weight: -3
+      keywords: ["on-call"]
+    - id: cloud_gap
+      weight: -3
+      keywords: ["multi-cloud"]
+
+target_titles: ["Application Security Engineer", "DevSecOps Engineer"]
