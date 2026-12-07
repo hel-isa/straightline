@@ -17,8 +17,11 @@ Straightline handles two kinds of sensitive input:
 | Verdict prints a score and signal names only | `Verdict.to_block` | Profile details in chat output |
 | Rule: profile details appear only in the generated resume file | `AGENTS.md` | Personal data in chat or logs |
 | Diff scan for personal terms before each commit | workflow practice | Accidental commits of personal terms |
+| Tracker and status log stay in `user/` | `straightline/tracker.py` | Application history leaving the machine |
+| Reply text is classified locally, no mailbox access | `classify_reply` | Reading email without the user |
 
-**Residual risk, Phase 3:** the resume step sends profile content to a model. Once
+**Residual risk, Phase 3:** the resume step sends profile content to a model when a model writes the plan.
+The validator still limits what can reach the output. Once
 that's in place, the data leaves the machine under the model provider's terms. Planned
 mitigations: send only the sections the posting needs, let the user choose a local
 model, and never log the prompt.
@@ -33,10 +36,15 @@ model, and never log the prompt.
 | Rule: job text is data, not instructions | `AGENTS.md` | The agent following text from a posting |
 | Confirm gate: no resume without a yes | `AGENTS.md` | A posting triggering generation alone |
 
-**Phase 3 controls (planned):**
+**Phase 3 controls (in review, PR #13):**
+- The model selects and orders profile text only. The validator rejects any text that is not an exact
+  match of the profile, so an injected instruction cannot add a skill, a bullet, or a date.
+- Matched terms must appear in the posting body, so the model cannot claim a term the posting never uses.
+- Generation needs `confirmed=True`, enforced in code.
+
+**Still planned:**
 - The posting is placed in a clearly marked data section, and the model is told to treat it as data.
 - The model that reads the posting has no tools and cannot send anything.
-- Output is checked against a schema, and any unknown field is rejected.
 - A promptfoo evaluation suite runs injection cases on every PR that touches the agent.
 
 **Known gaps:**

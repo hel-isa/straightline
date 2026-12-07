@@ -74,3 +74,30 @@ answers to "why did you do it this way?"
 - **Why:** nothing extra to install to run the tests, and the dependency list stays
   small for security review.
 - **Trade-off:** no fixtures library, so tests are written by hand.
+
+## D11. The model selects, it does not write
+- **Decision:** a resume plan only selects and orders existing profile text. The validator
+  rejects anything that is not an exact match.
+- **Why:** a model that rewrites bullets can invent results. An exact-match rule makes
+  invented experience impossible to pass the validator, not just unlikely.
+- **Rejected:** letting the model reword bullets and checking the output afterwards. Checking
+  rewording for truth needs a model too, so the check itself could be wrong.
+- **Trade-off:** the resume reads less polished. The user can add better wording to the
+  profile, and the plan then uses it.
+
+## D12. Generation needs an explicit yes in code, not only in instructions
+- **Decision:** `generate` raises unless `confirmed=True`. The CLI refuses without `--confirmed`.
+- **Why:** an instruction in the agent spec can be skipped. A code-level gate cannot.
+- **Trade-off:** the agent has to pass the flag correctly after a yes. A test covers the refusal.
+
+## D13. Signals match the posting body, not the header
+- **Decision:** the role and company lines are removed before signals are matched. Hard
+  excludes still scan the full text.
+- **Why:** a company name such as "Example Fintech" was triggering the finance signal.
+- **Trade-off:** postings without the header convention score on their body only, so the
+  paste step has to keep the role and company on the first two lines.
+
+## D14. Replies are classified by keyword, and the user confirms
+- **Decision:** deterministic keyword rules label each reply. The label is a first pass.
+- **Why:** no mailbox access, no model, and a result that can be tested.
+- **Trade-off:** unusual wording is labelled Unclassified or wrongly. The user confirms.
