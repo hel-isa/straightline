@@ -74,3 +74,9 @@ signals:
       keywords: ["multi-cloud"]
 
 target_titles: ["Application Security Engineer", "DevSecOps Engineer"]
+
+red_titles: ["Penetration Tester", "Site Reliability Engineer"]
+
+search:
+  keywords: ["SAST", "SCA", "CI/CD"]
+  exclude: ["Penetration Tester"]

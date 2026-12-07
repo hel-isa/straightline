@@ -83,3 +83,11 @@ signals:
 
 # Target titles used to pre-filter job boards and build saved searches.
 target_titles: []        # user fills in, e.g. ["Security Engineer", "DevSecOps Engineer"]
+
+# Titles skipped without scoring (Phase 2 pre-filter). Matched as whole words.
+red_titles: []           # user fills in, e.g. ["Penetration Tester", "Site Reliability Engineer"]
+
+# Saved-search string builder (Phase 2). Output is a boolean string for job boards.
+search:
+  keywords: []           # AND group, e.g. ["SAST", "SCA", "CI/CD"]
+  exclude: []            # NOT group, merged with red_titles without duplicates
