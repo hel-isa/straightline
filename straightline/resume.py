@@ -10,7 +10,6 @@ user says yes.
 from __future__ import annotations
 
 import argparse
-import html
 import json
 import re
 import sys
@@ -20,8 +19,6 @@ from pathlib import Path
 from straightline.score import ROOT, posting_body
 
 USER_DIR = ROOT / "user"
-TEMPLATE = ROOT / "templates" / "resume.template.html"
-BODY_MARKER = "<!-- BODY CONTENT INSERTED BY THE GENERATOR -->"
 DATE_FORMAT = re.compile(r"^[A-Z][a-z]{2} \d{4} - ([A-Z][a-z]{2} \d{4}|Present)$")
 DASHES = ("—", "–")  # em dash, en dash
 
@@ -138,45 +135,25 @@ def validate_plan(plan: dict, profile: Profile, posting: str) -> None:
 
 
 def render_body(plan: dict, profile: Profile) -> str:
-    esc = html.escape
-    parts = [f"<h1>{esc(profile.name)}</h1>", f"<p>{esc(profile.headline)}</p>"]
+    """Render the resume as plain Markdown. No HTML, so nothing needs escaping."""
+    parts = [f"# {profile.name}", "", profile.headline, ""]
     if plan.get("summary"):
-        parts.append("<h2>Professional Summary</h2>")
-        parts.append("<p>" + " ".join(esc(s) for s in plan["summary"]) + "</p>")
+        parts += ["## Professional Summary", "", " ".join(plan["summary"]), ""]
     if plan.get("skills"):
-        parts.append("<h2>Core Skills</h2>")
-        parts.append("<p>" + esc(", ".join(plan["skills"])) + "</p>")
+        parts += ["## Core Skills", "", ", ".join(plan["skills"]), ""]
     jobs = {job.heading: job for job in profile.jobs}
-    parts.append("<h2>Professional Experience</h2>")
+    parts += ["## Professional Experience", ""]
     for entry in plan["experience"]:
         job = jobs[entry["job"]]
-        parts.append(f"<h3>{esc(job.heading)}</h3>")
-        parts.append(f"<p>{esc(job.dates)}</p>")
-        if entry.get("bullets"):
-            parts.append("<ul>" + "".join(f"<li>{esc(b)}</li>" for b in entry["bullets"]) + "</ul>")
+        parts += [f"### {job.heading}", "", job.dates, ""]
+        for bullet in entry.get("bullets", []):
+            parts.append(f"- {bullet}")
+        parts.append("")
     if plan.get("education"):
-        parts.append("<h2>Education</h2>")
-        parts.append("<ul>" + "".join(f"<li>{esc(e)}</li>" for e in plan["education"]) + "</ul>")
+        parts += ["## Education", ""] + [f"- {e}" for e in plan["education"]] + [""]
     if plan.get("certifications"):
-        parts.append("<h2>Certifications</h2>")
-        parts.append("<ul>" + "".join(f"<li>{esc(c)}</li>" for c in plan["certifications"]) + "</ul>")
-    return "\n".join(parts)
-
-
-def build_html(body: str, template: Path = TEMPLATE) -> str:
-    """Insert the body into the template. The template CSS is never regenerated."""
-    shell = template.read_text(encoding="utf-8")
-    if BODY_MARKER not in shell:
-        raise PlanError("template is missing the body marker")
-    return shell.replace(BODY_MARKER, body)
-
-
-def write_pdf(html_text: str, out_pdf: Path) -> None:
-    try:
-        import weasyprint  # imported here so the rest of the module works without it
-    except ImportError as exc:
-        raise ImportError("PDF output needs WeasyPrint: pip install weasyprint") from exc
-    weasyprint.HTML(string=html_text).write_pdf(str(out_pdf))
+        parts += ["## Certifications", ""] + [f"- {c}" for c in plan["certifications"]] + [""]
+    return "\n".join(parts).rstrip() + "\n"
 
 
 def generate(profile_text: str, posting: str, plan: dict, out_dir: Path, confirmed: bool) -> Path:
@@ -184,11 +161,10 @@ def generate(profile_text: str, posting: str, plan: dict, out_dir: Path, confirm
         raise PermissionError("resume generation needs the user's yes; set confirmed=True only after they confirm")
     profile = parse_profile(profile_text)
     validate_plan(plan, profile, posting)
-    html_text = build_html(render_body(plan, profile))
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_html = out_dir / "resume.html"
-    out_html.write_text(html_text, encoding="utf-8")
-    return out_html
+    out_md = out_dir / "resume.md"
+    out_md.write_text(render_body(plan, profile), encoding="utf-8")
+    return out_md
 
 
 def main(argv: list[str] | None = None) -> int:

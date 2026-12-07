@@ -6,7 +6,7 @@ and how it is tested.
 ## Phase 0: Foundation (merged)
 **Does:** config schema (`config/filters.default.yaml`, `config/preferences.default.md`),
 blank profile template (`templates/profile.template.md`), resume template
-(`templates/resume.template.html`, single column, CSS written once), `.gitignore` for
+(single column, plain Markdown output), `.gitignore` for
 personal data, README and this document.
 
 **Does not (yet):** onboarding. The step that builds `user/` from the templates is not
@@ -28,7 +28,7 @@ The output is a verdict block with the score, the decision, and an estimated tok
 **Tested by:** 13 unit tests (arithmetic, clamping, thresholds, hard-exclude rules, trap
 flags) and nine sample postings with expected outcomes (`tests/test_fixtures.py`).
 
-## Phase 2: Filter (in progress, this PR)
+## Phase 2: Filter (merged)
 **Does:** `straightline/filter.py`, run before scoring, in this order:
 1. **Duplicate.** Company and role are normalized and checked against `user/tracker.csv`.
 2. **Hard-exclude gate.** The same rules as the scorer. A reject costs no score.
@@ -45,20 +45,22 @@ with the company, role, decision, and reason. The table never includes the posti
 matching, the order of the checks, the exact search string, an injected instruction that
 must not change the decision, and a check that the table omits the posting text.
 
-## Phase 3: Generate resume (planned)
-**Will do:** build the body of a tailored resume from the profile, then render it to PDF
-with WeasyPrint. Only after the user confirms.
+## Phase 3: Generate resume (merged)
+**Does:** builds a tailored resume from a plan the model or the user supplies. The validator
+rejects any line that is not an exact match of profile text, and the job's dates must be in
+`Mon YYYY - Mon YYYY` form. The output is `user/resumes/<company>/resume.md`, written only
+when the CLI gets `--confirmed`. Output is Markdown, not PDF (see D15).
 
 **Rules it must follow:** use only facts in the profile; reword only to match terms the
 user actually has; report required terms the user lacks as gaps; single column; standard
 headings; CSS is never re-emitted.
 
-**Test plan:** a model-based evaluation suite (promptfoo) for truthfulness, injection
-resistance, and the confirm gate. Deterministic checks for the rendered PDF: selectable
-text, the section headings, and no table or image elements.
+**Tested by:** deterministic unit tests for the truth guard, the date format, the dash rule,
+the confirm gate, and the Markdown output. A model-based evaluation suite (promptfoo) is
+optional and not included.
 
-## Phase 4: Track (planned)
-**Will do:** append the verdict and decision to `user/tracker.csv`, classify replies
+## Phase 4: Track (merged)
+**Does:** append the verdict and decision to `user/tracker.csv`, classify replies
 (rejected, interview, offer, closed, ghosted), and store user corrections as dated rules
 in `user/preferences.md`.
 

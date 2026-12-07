@@ -74,3 +74,12 @@ answers to "why did you do it this way?"
 - **Why:** nothing extra to install to run the tests, and the dependency list stays
   small for security review.
 - **Trade-off:** no fixtures library, so tests are written by hand.
+
+## D15. Markdown output instead of PDF
+- **Decision:** the resume is written as Markdown (`resume.md`). The product does not depend on
+  WeasyPrint or any PDF library.
+- **Why:** Markdown is plain text that anyone can read, edit, diff, and convert with their own
+  tools. There is no native dependency to install and nothing binary to review.
+- **Rejected:** HTML with CSS (an extra template to maintain), and PDF with WeasyPrint (a
+  native dependency that is hard to install and not needed for the product).
+- **Trade-off:** no fixed page layout. Users who need a PDF can convert the Markdown themselves.
