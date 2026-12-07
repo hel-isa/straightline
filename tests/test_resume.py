@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from straightline.resume import (
-    PlanError, build_html, generate, parse_profile, render_body, validate_plan,
+    PlanError, generate, parse_profile, render_body, validate_plan,
 )
 
 SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "sample"
