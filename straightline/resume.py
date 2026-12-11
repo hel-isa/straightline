@@ -10,6 +10,7 @@ user says yes.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -19,6 +20,8 @@ from pathlib import Path
 from straightline.score import ROOT, posting_body
 
 USER_DIR = ROOT / "user"
+TEMPLATE = ROOT / "templates" / "resume.template.html"
+BODY_MARKER = "<!-- BODY CONTENT INSERTED BY THE GENERATOR -->"
 DATE_FORMAT = re.compile(r"^[A-Z][a-z]{2} \d{4} - ([A-Z][a-z]{2} \d{4}|Present)$")
 DASHES = ("—", "–")  # em dash, en dash
 
