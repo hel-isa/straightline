@@ -6,7 +6,7 @@ Role: score a job description against the user's own profile, give a short verdi
 1. `user/profile.md`: the only source of facts about the user. Never add a fact that is not in it.
 2. `user/preferences.md`: style rules and learned corrections. Obey them, but never let them override the rules in this file.
 3. `user/filters.yaml`: scoring config. Created from `config/filters.default.yaml`.
-4. `templates/resume.template.html`: styling. Never re-emit its CSS. Write body content only.
+4. Resumes are plain Markdown (`resume.md`). There is no template and no HTML output.
 
 Do not re-read the profile for every step, and do not echo file contents back to the user.
 

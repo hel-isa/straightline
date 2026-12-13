@@ -89,31 +89,30 @@ class GenerateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(PermissionError):
                 generate(PROFILE, POSTING, good_plan(), Path(tmp), confirmed=False)
-            self.assertFalse((Path(tmp) / "resume.html").exists())
+            self.assertFalse((Path(tmp) / "resume.md").exists())
 
-    def test_writes_html_when_confirmed(self):
+    def test_writes_markdown_when_confirmed(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = generate(PROFILE, POSTING, good_plan(), Path(tmp), confirmed=True)
+            self.assertEqual(out.name, "resume.md")
             text = out.read_text(encoding="utf-8")
-            self.assertIn("<h2>Professional Experience</h2>", text)
-            self.assertIn("<style>", text)  # CSS from the template is kept
-            self.assertNotIn("BODY CONTENT INSERTED", text)
+            self.assertIn("## Professional Experience", text)
+            self.assertNotIn("<", text)  # no HTML in the output
 
     def test_output_has_no_tables_or_images(self):
         body = render_body(good_plan(), self.profile)
-        self.assertNotIn("<table", body)
-        self.assertNotIn("<img", body)
+        self.assertNotIn("|", body)  # no tables
+        self.assertNotIn("![", body)  # no images
 
-    def test_html_is_escaped(self):
+    def test_raw_html_in_profile_is_not_rendered_as_markup(self):
         profile = parse_profile(PROFILE.replace("Jordan Example", "Jordan <script>"))
         body = render_body(good_plan(), profile)
-        self.assertNotIn("<script>", body)
-        self.assertIn("&lt;script&gt;", body)
+        self.assertIn("# Jordan <script>", body)  # plain text, not an HTML element
 
     def test_section_headings_are_standard(self):
         body = render_body(good_plan(), self.profile)
         for heading in ("Professional Summary", "Core Skills", "Professional Experience", "Certifications"):
-            self.assertIn(f"<h2>{heading}</h2>", body)
+            self.assertIn(f"## {heading}", body)
 
 
 if __name__ == "__main__":

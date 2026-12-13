@@ -4,13 +4,13 @@ An AI job-search assistant that scores job descriptions against your own
 profile, generates a truthful tailored resume only after you confirm, and tracks
 your applications.
 
-> Status: early development (Phase 0). Not ready for use yet.
+> Status: phases 0 to 4 are complete. Optional PDF output and model-based evaluations are not included.
 
 ## What it does
 
 1. **Score.** Scores a job description from 0 to 100 using a weighted table you control, with a short verdict.
 2. **Filter.** Rejects roles that hit hard excludes, removes duplicates, and builds saved-search strings from your target titles.
-3. **Generate resume.** Writes a tailored, ATS-friendly PDF from your profile, only after you confirm. It never adds experience you did not list.
+3. **Generate resume.** Writes a tailored resume as Markdown (`resume.md`) from your profile, only after you confirm. It never adds experience you did not list.
 4. **Track.** Keeps a local tracker of applications, classifies replies, and learns from your corrections.
 
 ## Principles
@@ -25,15 +25,27 @@ your applications.
 
 ```
 config/       default filters and preferences (copied to user/ on setup)
-templates/    blank profile and resume template
+templates/    blank profile template
 docs/         phase plans and design notes
 user/         YOUR data, created locally, never committed
 ```
 
-## Setup
+## Quick start
 
-Setup is an onboarding step that creates `user/` from the templates. It is not
-written yet (Phase 0 in progress).
+Requires Python 3.10+ and PyYAML (`pip install -r requirements.txt`).
+
+```
+python3 -m straightline.onboard init     # create user/ from the templates
+python3 -m straightline.onboard check    # list what is still missing
+python3 -m straightline.score job.md --company "Acme" --role "AppSec Engineer"
+python3 -m straightline.filter job.md    # decide before scoring; prints a table
+python3 -m straightline.filter --search  # saved-search string for job boards
+python3 -m straightline.resume --plan plan.json --job job.md --company "Acme" --confirmed
+python3 -m straightline.tracker add ...  # record an application
+```
+
+Your data lives in `user/` and is never committed. Try the sample data in
+`examples/sample/` first.
 
 ## Disclaimer
 
