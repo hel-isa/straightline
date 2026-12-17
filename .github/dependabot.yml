@@ -2,6 +2,8 @@ version: 2
 updates:
   # Keeps the pinned GitHub Actions above current.
   - package-ecosystem: github-actions
+    cooldown:
+      default-days: 7
     directory: "/"
     schedule:
       interval: weekly
@@ -11,6 +13,8 @@ updates:
 
   # Python dependencies, once a requirements file or pyproject.toml exists.
   - package-ecosystem: pip
+    cooldown:
+      default-days: 7
     directory: "/"
     schedule:
       interval: weekly
